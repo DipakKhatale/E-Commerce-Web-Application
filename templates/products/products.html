@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Products</h3>
+<div class="row">
+  {% for p in products %}
+    <div class="col-md-4">
+      <div class="card mb-4 shadow-sm h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ p.title }}</h5>
+          <h6 class="text-muted">By: {{ p.seller_username }}</h6>
+          <p class="card-text">{{ p.description }}</p>
+          <div class="mt-auto">
+            <p class="mb-1"><strong>Price:</strong> ₹{{ p.price }} <span class="ms-3"><strong>Stock:</strong> {{ p.stock }}</span></p>
+            {% if role == 'customer' %}
+              <form action="{{ url_for('orders.place_order', product_id=p.id) }}" method="post" class="d-flex gap-2">
+                <input type="number" name="quantity" min="1" max="{{ p.stock }}" value="1" class="form-control" style="width:100px">
+                <button class="btn btn-primary" {% if p.stock|int == 0 %}disabled{% endif %}>Buy</button>
+              </form>
+            {% elif role == 'seller' and session.get('username') == p.seller_username %}
+              <a class="btn btn-sm btn-warning" href="{{ url_for('products.edit_product', product_id=p.id) }}">Edit</a>
+              <a class="btn btn-sm btn-danger" href="{{ url_for('products.delete_product', product_id=p.id) }}">Delete</a>
+            {% elif role == 'admin' %}
+              <a class="btn btn-sm btn-warning" href="{{ url_for('products.edit_product', product_id=p.id) }}">Edit</a>
+              <a class="btn btn-sm btn-danger" href="{{ url_for('products.delete_product', product_id=p.id) }}">Delete</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12"><p>No products found.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

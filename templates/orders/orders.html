@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Orders</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Total</th>
+      <th>Customer</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+      <tr>
+        <td>{{ o.order_id or 'N/A' }}</td>
+        <td>{{ o.product_title or o.product_id }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>₹{{ o.total_price }}</td>
+        <td>{{ o.customer_username }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+          {% if o.order_id and ((role == 'customer' and o.customer_username == session.get('username') and o.status != 'Cancelled') or role == 'admin') %}
+            <a class="btn btn-sm btn-danger"
+               href="{{ url_for('orders.cancel_order', order_id=o.order_id|int) }}">
+               Cancel
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7">No orders found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

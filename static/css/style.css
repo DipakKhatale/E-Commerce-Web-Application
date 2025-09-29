@@ -1,0 +1,7 @@
+/* static/css/style.css */
+body {
+  background: linear-gradient(0deg, #f8fafc, #ffffff);
+}
+.card { border-radius: 12px; }
+.navbar-brand { font-weight: 700; letter-spacing: 0.2px; }
+.btn { border-radius: 8px; }
